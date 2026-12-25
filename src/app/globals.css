@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --brand: #0f766e;
+  --ink: #0b1f1c;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-50: color-mix(in oklab, var(--brand) 6%, white);
+  --color-brand-100: color-mix(in oklab, var(--brand) 12%, white);
+  --color-brand-200: color-mix(in oklab, var(--brand) 25%, white);
+  --color-brand-300: color-mix(in oklab, var(--brand) 45%, white);
+  --color-brand-400: color-mix(in oklab, var(--brand) 70%, white);
+  --color-brand-500: var(--brand);
+  --color-brand-600: color-mix(in oklab, var(--brand) 88%, black);
+  --color-brand-700: color-mix(in oklab, var(--brand) 72%, black);
+  --color-brand-800: color-mix(in oklab, var(--brand) 55%, black);
+  --color-brand-900: color-mix(in oklab, var(--brand) 45%, black);
+  --color-brand-950: color-mix(in oklab, var(--brand) 32%, black);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-inter), var(--font-deva), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-deva), ui-sans-serif, system-ui, sans-serif;
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 14s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -20px) scale(1.08); }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  color: var(--ink);
+  background: #f7faf9;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Reusable component classes (Tailwind v4 @utility so they can compose) */
+@utility container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+@utility card { @apply rounded-3xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(16,24,40,.04),0_8px_24px_-12px_rgba(16,24,40,.12)]; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:opacity-60; }
+@utility btn-primary { @apply btn bg-brand-600 text-white shadow-lg shadow-brand-600/25 hover:bg-brand-700; }
+@utility btn-light { @apply btn bg-white text-brand-800 ring-1 ring-slate-200 hover:bg-brand-50; }
+@utility btn-ghost { @apply btn text-brand-800 hover:bg-brand-50; }
+@utility btn-wa { @apply btn bg-[#25D366] text-white hover:bg-[#1ebe5a]; }
+@utility chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold; }
+@utility input { @apply w-full rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none; }
+@utility label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
+@utility field-row { @apply flex flex-col gap-0.5 border-b border-slate-100 py-3 last:border-0; }
+@utility field-label { @apply flex items-center gap-1.5 text-xs font-medium tracking-wide text-slate-500 uppercase; }
+@utility field-value { @apply text-[15px] font-semibold text-slate-900; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}

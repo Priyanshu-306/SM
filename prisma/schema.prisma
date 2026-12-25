@@ -1,0 +1,212 @@
+// PharmaSite – one database per pharmacy client.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum PharmacyMode {
+  RETAIL
+  HOSPITAL
+}
+
+enum PriceDisplay {
+  NONE
+  MRP
+  MRP_PTR
+}
+
+enum Role {
+  OWNER
+  PHARMACIST
+  STAFF
+}
+
+enum StockSource {
+  CSV
+  EXCEL
+  SHEET
+  MANUAL
+}
+
+enum RequestKind {
+  ENQUIRY
+  RESERVE
+  NOTIFY
+  CONTACT
+}
+
+enum RequestStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+/// Singleton row (id = 1) holding the pharmacy profile and site configuration.
+model Settings {
+  id                 Int          @id @default(1)
+  pharmacyName       String
+  pharmacyNameHi     String?
+  tagline            String?
+  taglineHi          String?
+  mode               PharmacyMode @default(RETAIL)
+  priceDisplay       PriceDisplay @default(MRP)
+  themeColor         String       @default("#0f766e")
+  logoMediaId        String?
+  phone              String
+  whatsapp           String?
+  email              String?
+  address            String
+  addressHi          String?
+  city               String?
+  state              String       @default("Uttar Pradesh")
+  pincode            String?
+  mapEmbedUrl        String?
+  latitude           Float?
+  longitude          Float?
+  /// { mon: [{open:"09:00",close:"21:00"}], tue: [...], ... } empty array = closed
+  openingHours       Json         @default("{}")
+  siteUrl            String?
+  developerCredit    String?
+  developerUrl       String?
+  googleSheetCsvUrl  String?
+  alertEmails        String?
+  limitedStockAt     Int          @default(10)
+  disclaimer         String?
+  disclaimerHi       String?
+  grievanceOfficer   String?
+  grievanceEmail     String?
+  grievancePhone     String?
+  stockUpdatedAt     DateTime?
+  profileUpdatedAt   DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+}
+
+model License {
+  id                String    @id @default(cuid())
+  number            String
+  type              String
+  holderName        String
+  premisesAddress   String
+  issuingAuthority  String
+  issueDate         DateTime?
+  expiryDate        DateTime?
+  isPrimary         Boolean   @default(false)
+  sortOrder         Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model Pharmacist {
+  id                    String    @id @default(cuid())
+  name                  String
+  qualification         String?
+  registrationNumber    String
+  registrationAuthority String    @default("Uttar Pradesh Pharmacy Council")
+  photoMediaId          String?
+  appointedFrom         DateTime?
+  appointedTo           DateTime?
+  isActive              Boolean   @default(true)
+  sortOrder             Int       @default(0)
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+/// Small images (logo, pharmacist photos) stored in the DB so each client needs no extra storage service.
+model Media {
+  id        String   @id @default(cuid())
+  mimeType  String
+  data      Bytes
+  size      Int
+  createdAt DateTime @default(now())
+}
+
+model Medicine {
+  id           String   @id @default(cuid())
+  name         String
+  genericName  String?
+  manufacturer String?
+  formulation  String?
+  strength     String?
+  packSize     String?
+  category     String?
+  quantity     Int      @default(0)
+  mrp          Decimal? @db.Decimal(10, 2)
+  ptr          Decimal? @db.Decimal(10, 2)
+  ptc          Decimal? @db.Decimal(10, 2)
+  rxRequired   Boolean  @default(false)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  requests CustomerRequest[]
+
+  @@index([name])
+  @@index([genericName])
+}
+
+model StockPublication {
+  id          String      @id @default(cuid())
+  publishedAt DateTime    @default(now())
+  publishedBy String
+  source      StockSource
+  itemCount   Int
+  note        String?
+  /// Array of public medicine rows at publication time.
+  snapshot    Json
+}
+
+model CustomerRequest {
+  id           String        @id @default(cuid())
+  kind         RequestKind
+  name         String
+  phone        String
+  message      String?
+  medicineId   String?
+  medicine     Medicine?     @relation(fields: [medicineId], references: [id], onDelete: SetNull)
+  medicineName String?
+  status       RequestStatus @default(NEW)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([status, kind])
+}
+
+model SearchLog {
+  id          String   @id @default(cuid())
+  query       String
+  resultCount Int
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(STAFF)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  userName  String
+  action    String
+  entity    String
+  entityId  String?
+  summary   String?
+  before    Json?
+  after     Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

@@ -1,0 +1,21 @@
+Item Name,Salt,Company,Packing,Cl. Stock,M.R.P.,P.Rate
+MEDIPARA-500 TAB,"Paracetamol",Placeholder Labs,1×10,192,28.53,16.19
+PRIMAPARA-500 TAB,"Paracetamol",Specimen Biotech,1×6,251,26.92,19.51
+SANOPARA-650 TAB,"Paracetamol",Mockwell Remedies,1×4,455,37.01,21.03
+HELIOPARA-650 TAB,"Paracetamol",Specimen Biotech,1×10,406,31.36,20.7
+ZENOPARA-125 SYRUP,"Paracetamol",Specimen Biotech,1 unit,410,46.65,26.22
+NEXAPARA-125 SYRUP,"Paracetamol",Testline Pharmaceuticals,1 unit,353,50.51,31.63
+OROIBUP-400 TAB,"Ibuprofen + Paracetamol",Specimen Biotech,1×10,5,47.35,30.3
+VITAIBUP-400 TAB,"Ibuprofen + Paracetamol",Example Lifesciences,1×10,142,41.32,29.38
+MEDIACEC-100 TAB,"Aceclofenac + Paracetamol",Example Lifesciences,1×15,8,70.82,51.46
+PRIMAACEC-100 TAB,"Aceclofenac + Paracetamol",Placeholder Labs,1×4,9,70.25,40.45
+SANOACEC-100 TAB,"Aceclofenac + Paracetamol + Serratiopeptidase",Mockwell Remedies,1×10,68,133.81,81.8
+HELIOACEC-100 TAB,"Aceclofenac + Paracetamol + Serratiopeptidase",Specimen Biotech,1×4,345,133.24,86.36
+ZENODICL-75 INJECTION,"Diclofenac",Mockwell Remedies,1 vial,2,15.8,11.34
+NEXADICL-75 INJECTION,"Diclofenac",Sample Pharma Ltd.,1 vial,218,15.55,11.62
+OROAMOX-625 TAB,"Amoxicillin + Clavulanic Acid",Example Lifesciences,1×10,92,174.42,124.74
+VITAAMOX-625 TAB,"Amoxicillin + Clavulanic Acid",Example Lifesciences,1×15,3,207.1,148.74
+MEDIAMOX-500 CAP,"Amoxicillin",Mockwell Remedies,1×10,239,90.03,49.74
+PRIMAAMOX-500 CAP,"Amoxicillin",Prototype Generics,1×15,194,100.6,66.45
+SANOAZIT-500 TAB,"Azithromycin",Example Lifesciences,1×10,455,112.36,82.49
+HELIOAZIT-500 TAB,"Azithromycin",Example Lifesciences,1×4,351,126.9,82.54
